@@ -8,6 +8,7 @@ hoofdstuk. Zonder inhoudsopgave in de PDF blijft het paneel verborgen.
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTreeWidget, QTreeWidgetItem
 
+from . import plain_text
 from .i18n import tr
 
 PAGE_ROLE = Qt.ItemDataRole.UserRole
@@ -37,7 +38,8 @@ class TocPanel(QTreeWidget):
             parent = parents.get(level - 1) or self.invisibleRootItem()
             item = QTreeWidgetItem(parent, [title.strip() or "…"])
             item.setData(0, PAGE_ROLE, page - 1)  # get_toc telt vanaf 1; -1 = geen doel
-            item.setToolTip(0, tr("Pagina {page}", page=page) if page > 0 else title)
+            # De titel komt uit de PDF: ge-escapet, anders rendert Qt er HTML van.
+            item.setToolTip(0, tr("Pagina {page}", page=page) if page > 0 else plain_text.tooltip(title))
             parents[level] = item
             # Diepere niveaus van een vorige tak mogen niet als ouder blijven hangen.
             for deeper in [key for key in parents if key > level]:

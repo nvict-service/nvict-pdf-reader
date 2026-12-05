@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QToolButton,
 )
 
-from . import document_tools, email_sender, i18n, page_pixmap, print_backend, save_pdf, settings, theme, update_checker
+from . import document_tools, email_sender, i18n, page_pixmap, plain_text, print_backend, save_pdf, settings, theme, update_checker
 from .about_dialog import AboutDialog
 from .bug_report_dialog import BugReportDialog
 from .document import NoPages, PasswordRequired, get_fitz
@@ -835,7 +835,8 @@ class MainWindow(QMainWindow):
                 if not ok:
                     return
             except Exception as exc:
-                QMessageBox.critical(
+                # De fouttekst van MuPDF kan tekst uit het bestand bevatten: platte tekst.
+                plain_text.critical(
                     self, tr("Kan PDF niet openen"),
                     f"{_open_error_text(exc)}\n\n{os.path.normpath(file_path)}",
                 )
@@ -990,7 +991,8 @@ class MainWindow(QMainWindow):
             (tr("Bestandsgrootte"), f"{os.path.getsize(tab.file_path) / 1024:.1f} KB"),
         ]
         info_text = "\n".join(f"{label}: {value or 'N/A'}" for label, value in rows)
-        QMessageBox.information(self, tr("PDF-informatie"), info_text)
+        # Metadata komt uit de PDF: platte tekst, anders rendert Qt er HTML van.
+        plain_text.information(self, tr("PDF-informatie"), info_text)
 
     def _show_about(self):
         AboutDialog(self, SOFTWARE_URL).exec()
@@ -1287,7 +1289,7 @@ class MainWindow(QMainWindow):
             try:
                 ok, password = self._password_for_file(file_path)
             except Exception as exc:
-                QMessageBox.critical(
+                plain_text.critical(
                     self, tr("Kan PDF niet openen"),
                     f"{_open_error_text(exc)}\n\n{os.path.normpath(file_path)}",
                 )
@@ -1421,7 +1423,7 @@ class MainWindow(QMainWindow):
                 return
             count = tab.view.insert_pdf(path, password, at)
         except Exception as exc:
-            QMessageBox.critical(
+            plain_text.critical(
                 self, tr("Kan PDF niet openen"), f"{_open_error_text(exc)}\n\n{os.path.normpath(path)}"
             )
             return

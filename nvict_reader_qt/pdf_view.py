@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
 )
 
-from . import document_tools, form_overlay, page_pixmap, rendering, save_pdf, security, signature_store
+from . import document_tools, form_overlay, page_pixmap, plain_text, rendering, save_pdf, security, signature_store
 from .annotations import HIGHLIGHT_COLOR, HighlightAnnotation, SignatureAnnotation, TextAnnotation
 from .document import NoPages, PasswordRequired, get_fitz
 from .signature_dialog import SignatureDialog
@@ -1296,13 +1296,14 @@ class PdfGraphicsView(QGraphicsView):
             )
             return
 
-        box = QMessageBox(self)
-        box.setWindowTitle(tr("Link openen"))
-        box.setText(tr("Weet je zeker dat je deze link wilt openen?"))
-        box.setInformativeText(security.shorten_for_display(uri))
-        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-        box.setDefaultButton(QMessageBox.StandardButton.No)
-        if box.exec() == QMessageBox.StandardButton.Yes:
+        # De URL komt uit de PDF: platte tekst, anders rendert Qt er HTML van.
+        answer = plain_text.message(
+            self, QMessageBox.Icon.Question, tr("Link openen"),
+            tr("Weet je zeker dat je deze link wilt openen?") + "\n\n" + security.shorten_for_display(uri),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
             try:
                 webbrowser.open(uri)
             except Exception as exc:
