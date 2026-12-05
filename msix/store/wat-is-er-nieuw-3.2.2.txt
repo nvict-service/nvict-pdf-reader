@@ -1,0 +1,12 @@
+Wat is er nieuw (NL) - plakken in Partner Center > Store-vermeldingen > Wat is er nieuw in deze versie
+------------------------------------------------------------------------
+Versie 3.2.2
+• Veiligheid: tekst uit een PDF (links, titel, bladwijzers, foutmeldingen) wordt altijd als gewone tekst getoond
+• Handtekening bewaren, verslepen en groter of kleiner maken (3.2.1)
+
+
+What's new (EN) - for the English listing
+------------------------------------------------------------------------
+Version 3.2.2
+• Security: text from a PDF (links, title, bookmarks, error messages) is always shown as plain text
+• Save, move and resize a signature (3.2.1)

@@ -1,3 +1,12 @@
+Versie 3.2.2 - Veiligheid
+
+Veiliger omgaan met PDF's van anderen
+  Tekst uit een PDF (de link-adressen, de titel bij PDF-informatie, de
+  bladwijzers en foutmeldingen) wordt nu altijd als gewone tekst getoond.
+  Een kwaadaardige PDF kon daar opmaak in verstoppen waarmee Windows zich
+  aanmeldde bij een vreemde server, of waarmee een link de controle op
+  veilige adressen omzeilde.
+
 Versie 3.2.1 - Handtekening bewaren en verplaatsen
 
 Handtekening bewaren

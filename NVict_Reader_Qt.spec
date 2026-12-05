@@ -20,6 +20,16 @@ hiddenimports = []
 tmp_ret = collect_all('pymupdf')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
+# pymupdf.layout (pakket pymupdf-layout, komt mee met pymupdf4llm) zit in
+# dezelfde map en trekt via collect_all een ONNX-model plus OpenCV en
+# onnxruntime mee (~170 MB). De reader gebruikt het niet en `import pymupdf`
+# laadt het pas bij Page.get_layout(). Buiten de build houden.
+def _not_layout(entry):
+    return f"pymupdf{os.sep}layout" not in os.path.normpath(entry[0])
+datas = [d for d in datas if _not_layout(d)]
+binaries = [b for b in binaries if _not_layout(b)]
+hiddenimports = [h for h in hiddenimports if not h.startswith('pymupdf.layout')]
+
 # Nederlandse vertaling van Qt's eigen standaardknoppen (Ja/Nee/Annuleren/...),
 # zie app.py::_install_dutch_translator (fase 9).
 import PySide6
@@ -40,6 +50,8 @@ excludes = [
     # zie pdf_view.py); `import pymupdf` laadt ze niet eager (runtime-check),
     # dus ze zijn alleen bereikbaar via ongebruikte pymupdf-hulpfuncties.
     'PIL', 'numpy',
+    # Alleen nodig voor pymupdf.layout (zie boven).
+    'pymupdf.layout', 'pymupdf4llm', 'cv2', 'onnxruntime',
 ]
 
 a = Analysis(
@@ -48,7 +60,8 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
-    hookspath=[],
+    # Eigen hook-pymupdf.py: zonder pymupdf/layout (zie die hook).
+    hookspath=['pyinstaller_hooks'],
     hooksconfig={},
     runtime_hooks=[],
     excludes=excludes,
