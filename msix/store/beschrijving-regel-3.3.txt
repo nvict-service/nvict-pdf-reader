@@ -1,0 +1,16 @@
+Regel voor de Store-beschrijving (NL) - toevoegen aan de functielijst in Partner Center > Store-vermeldingen > Beschrijving
+------------------------------------------------------------------------
+• Afbeeldingen omzetten: maak van foto's en scans (JPG, PNG, TIFF, WEBP en meer) een PDF, of sla de pagina's van een PDF op als afbeelding
+
+Productfunctie (kort, max. 200 tekens) - voor het veld "Productfuncties"
+------------------------------------------------------------------------
+Afbeeldingen (JPG, PNG, TIFF, WEBP) omzetten naar PDF en PDF-pagina's opslaan als afbeelding
+
+
+Line for the Store description (EN) - add to the feature list in the English listing
+------------------------------------------------------------------------
+• Convert images: turn photos and scans (JPG, PNG, TIFF, WEBP and more) into a PDF, or save the pages of a PDF as images
+
+Product feature (short, max. 200 characters)
+------------------------------------------------------------------------
+Convert images (JPG, PNG, TIFF, WEBP) to PDF and save PDF pages as images

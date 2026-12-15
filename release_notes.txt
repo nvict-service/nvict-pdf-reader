@@ -1,3 +1,10 @@
+Versie 3.3.1 - Nieuw pictogram
+
+Nieuw pictogram
+  Het programma, de snelkoppelingen en PDF-bestanden in de Verkenner
+  tonen nu het nieuwe NVict Reader-pictogram, hetzelfde als op het
+  startscherm en de website.
+
 Versie 3.3 - Afbeeldingen omzetten
 
 Afbeeldingen omzetten naar PDF
