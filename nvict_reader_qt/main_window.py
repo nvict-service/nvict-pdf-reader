@@ -8,8 +8,8 @@ naar self.get_active_tab().
 
 import os
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QAction, QIcon, QIntValidator, QKeySequence, QPageLayout, QPainter, QPalette, QPixmap
+from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QIntValidator, QKeySequence, QPageLayout, QPainter, QPalette, QPixmap
 from PySide6.QtPrintSupport import QPrinter
 from PySide6.QtWidgets import (
     QApplication,
@@ -26,9 +26,10 @@ from PySide6.QtWidgets import (
     QToolButton,
 )
 
-from . import document_tools, email_sender, i18n, page_pixmap, plain_text, print_backend, save_pdf, settings, theme, update_checker
+from . import convert, document_tools, email_sender, i18n, page_pixmap, plain_text, print_backend, save_pdf, settings, theme, update_checker
 from .about_dialog import AboutDialog
 from .bug_report_dialog import BugReportDialog
+from .convert_dialog import ConvertDialog
 from .document import NoPages, PasswordRequired, get_fitz
 from .document_tools_dialogs import ExportPagesDialog, MergePdfsDialog, RotatePagesDialog
 from .fullscreen_view import FullscreenWindow
@@ -132,6 +133,7 @@ class MainWindow(QMainWindow):
 
         self.welcome_widget = WelcomeWidget(self)
         self.welcome_widget.file_chosen.connect(self.open_file)
+        self.welcome_widget.convert_requested.connect(lambda: self._convert_files())
 
         self.central_stack = QStackedWidget(self)
         self.central_stack.addWidget(self.welcome_widget)
@@ -289,6 +291,12 @@ class MainWindow(QMainWindow):
         self.action_compress = QAction(tr("PDF &verkleinen..."), self)
         self.action_compress.triggered.connect(self._compress_current)
 
+        # Werkt ook zonder geopende PDF (afbeeldingen -> PDF), dus niet in
+        # de lijst van _update_actions_enabled.
+        self.action_convert = QAction(tr("Bestanden om&zetten..."), self)
+        self.action_convert.setToolTip(tr("Afbeeldingen omzetten naar PDF, of PDF-pagina's naar afbeeldingen"))
+        self.action_convert.triggered.connect(lambda: self._convert_files())
+
         self.action_toggle_toc = QAction(tr("&Inhoudsopgave"), self)
         self.action_toggle_toc.setCheckable(True)
         self.action_toggle_toc.setChecked(settings.get_show_toc())
@@ -370,6 +378,7 @@ class MainWindow(QMainWindow):
         file_menu.addAction(self.action_save_as)
         file_menu.addAction(self.action_send)
         file_menu.addAction(self.action_compress)
+        file_menu.addAction(self.action_convert)
         file_menu.addSeparator()
         file_menu.addAction(self.action_undo)
         file_menu.addAction(self.action_copy_text)
@@ -1318,6 +1327,91 @@ class MainWindow(QMainWindow):
         if reply == QMessageBox.StandardButton.Yes:
             self.open_file(target_path)
 
+    # ── Bestanden omzetten (afbeelding <-> PDF) ──────────────────────
+
+    def _convert_files(self, initial_paths=None):
+        dialog = ConvertDialog(self, initial_paths)
+        if not dialog.exec():
+            return
+        paths = dialog.get_file_paths()
+        output = dialog.get_output()
+        first = paths[0]
+
+        def same_file(a, b):
+            return os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
+
+        if output == convert.OUTPUT_PDF_SINGLE:
+            suggested = os.path.splitext(first)[0] + (tr("_omgezet") if convert.is_pdf(first) else "") + ".pdf"
+            target, _ = QFileDialog.getSaveFileName(self, tr("PDF opslaan als"), suggested, tr("PDF-bestanden (*.pdf)"))
+            if not target:
+                return
+            if not target.lower().endswith(".pdf"):
+                target += ".pdf"
+            open_paths = [self.tabs.widget(i).file_path for i in range(self.tabs.count())]
+            if any(same_file(target, path) for path in paths + open_paths):
+                QMessageBox.warning(
+                    self, tr("Bestanden omzetten"),
+                    tr("Dit bestand is geopend of staat zelf in de lijst en kan niet worden overschreven. "
+                       "Kies een andere bestandsnaam."),
+                )
+                return
+        else:
+            target = QFileDialog.getExistingDirectory(
+                self, tr("Map kiezen voor de omgezette bestanden"), os.path.dirname(first)
+            )
+            if not target:
+                return
+
+        progress = QProgressDialog(tr("Bezig met omzetten..."), tr("Annuleren"), 0, len(paths) + 1, self)
+        progress.setWindowTitle(tr("Bestanden omzetten"))
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(400)
+
+        def on_progress(index, _total, path):
+            progress.setValue(index)
+            progress.setLabelText(tr("Bezig met omzetten...") + "\n" + os.path.basename(path))
+            QApplication.processEvents()
+            return not progress.wasCanceled()
+
+        try:
+            result = convert.convert_files(
+                paths, output, target, page_mode=dialog.get_page_mode(), dpi=dialog.get_dpi(), progress=on_progress
+            )
+        finally:
+            progress.close()
+        self._report_conversion(result, output, target)
+
+    def _report_conversion(self, result, output, target):
+        title = tr("Bestanden omzetten")
+        lines = []
+        if result.cancelled:
+            lines.append(tr("Het omzetten is afgebroken."))
+        if result.errors:
+            lines.append(tr("Niet omgezet:") + "\n" + "\n".join(
+                f"• {os.path.basename(path)}: {message}" for path, message in result.errors
+            ))
+
+        if not result.created:
+            if not lines or (result.errors and not result.cancelled):
+                lines.insert(0, tr("Er is niets omgezet."))
+            plain_text.message(self, plain_text.Icon.Warning, title, "\n\n".join(lines))
+            return
+
+        yes_no = plain_text.Button.Yes | plain_text.Button.No
+        if output == convert.OUTPUT_PDF_SINGLE:
+            lines.insert(0, tr("De PDF is gemaakt:\n{path}", path=os.path.normpath(target)))
+            lines.append(tr("Nu openen?"))
+            if plain_text.message(self, plain_text.Icon.Question, title, "\n\n".join(lines), yes_no) == plain_text.Button.Yes:
+                self.open_file(target)
+            return
+
+        lines.insert(0, tr(
+            "{count} bestand(en) gemaakt in:\n{path}", count=len(result.created), path=os.path.normpath(target)
+        ))
+        lines.append(tr("Map openen?"))
+        if plain_text.message(self, plain_text.Icon.Question, title, "\n\n".join(lines), yes_no) == plain_text.Button.Yes:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(target))
+
     # ── Paginabewerkingen ────────────────────────────────────────────
 
     def _page_ops_allowed(self, tab):
@@ -1471,7 +1565,8 @@ class MainWindow(QMainWindow):
         if tab.file_path and tab.view.pdf_document:
             settings.save_last_page(tab.file_path, tab.view.current_page)
 
-    # Bestanden vanuit de Verkenner op het venster slepen opent ze.
+    # Bestanden vanuit de Verkenner op het venster slepen opent ze;
+    # afbeeldingen gaan naar "Bestanden omzetten".
     def _dropped_files(self, event):
         mime = event.mimeData()
         if not mime.hasUrls():
@@ -1495,7 +1590,11 @@ class MainWindow(QMainWindow):
         event.acceptProposedAction()
         # Na de drop openen: een foutmelding midden in de drop-afhandeling
         # zou de Verkenner laten "hangen" tot het venster weg is.
-        QTimer.singleShot(0, lambda paths=files: [self.open_file(path) for path in paths])
+        images = [path for path in files if convert.is_image(path)]
+        others = [path for path in files if not convert.is_image(path)]
+        QTimer.singleShot(0, lambda paths=others: [self.open_file(path) for path in paths])
+        if images:
+            QTimer.singleShot(0, lambda paths=images: self._convert_files(paths))
 
     def closeEvent(self, event):
         for index in range(self.tabs.count()):

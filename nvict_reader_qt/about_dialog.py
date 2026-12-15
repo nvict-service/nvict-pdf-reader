@@ -37,6 +37,7 @@ FEATURES = [
     "Handtekening plaatsen",
     "Pagina's exporteren en samenvoegen",
     "Pagina's roteren",
+    "Afbeeldingen omzetten naar PDF en andersom",
     "Afdrukken met opties",
     "Zoeken in documenten",
     "Volledig scherm en boekweergave",

@@ -1,3 +1,19 @@
+Versie 3.3 - Afbeeldingen omzetten
+
+Afbeeldingen omzetten naar PDF
+  Via Bestand > Bestanden omzetten maakt u van foto's en scans (JPG, PNG,
+  BMP, GIF, TIFF, WEBP) een PDF: alles in één bestand of elke afbeelding
+  apart. Kies A4, A4 met witte rand of een pagina zo groot als de
+  afbeelding. Een TIFF met meerdere pagina's wordt per pagina omgezet.
+
+PDF-pagina's opslaan als afbeelding
+  Hetzelfde venster slaat de pagina's van een PDF op als JPG, PNG, TIFF,
+  BMP of WEBP, en zet afbeeldingen om naar een ander afbeeldingsformaat.
+
+Slepen en startscherm
+  Sleep afbeeldingen op het venster om ze meteen om te zetten, of gebruik
+  de koppeling op het startscherm.
+
 Versie 3.2.2 - Veiligheid
 
 Veiliger omgaan met PDF's van anderen

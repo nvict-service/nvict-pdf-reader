@@ -515,4 +515,63 @@ EN = {
     "Bewaren voor de volgende keer": "Save for next time",
     "Geselecteerde verwijderen": "Delete selected",
     "Handtekening bewaren voor de volgende keer": "Save signature for next time",
+    # ── Bestanden omzetten ──
+    "Bestanden om&zetten...": "&Convert files...",
+    "Bestanden omzetten": "Convert files",
+    "Afbeeldingen omzetten naar PDF, of PDF-pagina's naar afbeeldingen":
+        "Convert images to PDF, or PDF pages to images",
+    "Afbeeldingen omzetten naar PDF...": "Convert images to PDF...",
+    "Zet afbeeldingen (JPG, PNG, BMP, GIF, TIFF, WEBP) om naar PDF of naar een ander "
+    "afbeeldingsformaat, of sla de pagina's van een PDF op als afbeelding.\n"
+    "Voeg bestanden toe of sleep ze in dit venster.":
+        "Convert images (JPG, PNG, BMP, GIF, TIFF, WEBP) to PDF or to another image format, "
+        "or save the pages of a PDF as images.\nAdd files or drag them into this window.",
+    "PDF - alles in één bestand": "PDF - everything in one file",
+    "PDF - elke afbeelding een eigen bestand": "PDF - a separate file for each image",
+    "JPG-afbeelding": "JPG image",
+    "PNG-afbeelding": "PNG image",
+    "TIFF-afbeelding": "TIFF image",
+    "BMP-afbeelding": "BMP image",
+    "WEBP-afbeelding": "WEBP image",
+    "Omzetten naar:": "Convert to:",
+    "Paginaformaat:": "Page size:",
+    "A4, afbeelding passend": "A4, image fitted",
+    "A4 met witte rand": "A4 with white margin",
+    "Even groot als de afbeelding": "Same size as the image",
+    "Scherpte van PDF-pagina's:": "Sharpness of PDF pages:",
+    "Scherm (100 dpi)": "Screen (100 dpi)",
+    "Normaal (150 dpi)": "Normal (150 dpi)",
+    "Afdrukkwaliteit (300 dpi)": "Print quality (300 dpi)",
+    "Omzetten": "Convert",
+    "Bestanden toevoegen": "Add files",
+    "Afbeeldingen en PDF's": "Images and PDFs",
+    "Afbeeldingen": "Images",
+    "Geen bestanden": "No files",
+    "Voeg eerst één of meer bestanden toe.": "Add one or more files first.",
+    "De lijst bevat alleen PDF's; die hoeven niet naar PDF te worden omgezet.":
+        "The list contains only PDFs; these do not need to be converted to PDF.",
+    "_omgezet": "_converted",
+    "PDF opslaan als": "Save PDF as",
+    "Dit bestand is geopend of staat zelf in de lijst en kan niet worden overschreven. "
+    "Kies een andere bestandsnaam.":
+        "This file is open or is in the list itself and cannot be overwritten. Choose a different file name.",
+    "Map kiezen voor de omgezette bestanden": "Choose a folder for the converted files",
+    "Bezig met omzetten...": "Converting...",
+    "Het omzetten is afgebroken.": "The conversion was cancelled.",
+    "Niet omgezet:": "Not converted:",
+    "Er is niets omgezet.": "Nothing was converted.",
+    "De PDF is gemaakt:\n{path}": "The PDF has been created:\n{path}",
+    "Nu openen?": "Open it now?",
+    "{count} bestand(en) gemaakt in:\n{path}": "{count} file(s) created in:\n{path}",
+    "Map openen?": "Open the folder?",
+    "Dit is geen afbeelding die het programma kan lezen.": "This is not an image the program can read.",
+    "De afbeelding kon niet worden verwerkt.": "The image could not be processed.",
+    "Deze PDF is beveiligd. Open hem eerst en verwijder de beveiliging "
+    "(Bewerken > Beveiliging verwijderen).":
+        "This PDF is protected. Open it first and remove the protection (Edit > Remove protection).",
+    "Het bestand kon niet worden opgeslagen: {error}": "The file could not be saved: {error}",
+    "Te weinig geheugen voor dit bestand.": "Not enough memory for this file.",
+    "Dit bestand is al een PDF.": "This file is already a PDF.",
+    "Dit bestand heeft al het gekozen formaat.": "This file already has the chosen format.",
+    "Afbeeldingen omzetten naar PDF en andersom": "Convert images to PDF and back",
 }

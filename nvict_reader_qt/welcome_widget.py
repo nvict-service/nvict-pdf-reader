@@ -178,6 +178,7 @@ class _RecentFileCard(QFrame):
 
 class WelcomeWidget(QWidget):
     file_chosen = Signal(str)
+    convert_requested = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -210,6 +211,12 @@ class WelcomeWidget(QWidget):
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.title_label.setStyleSheet("font-size: 16px;")
         outer.addWidget(self.title_label)
+
+        self.convert_link = QLabel(self)
+        self.convert_link.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.convert_link.setContentsMargins(0, 10, 0, 0)
+        self.convert_link.linkActivated.connect(lambda _href: self.convert_requested.emit())
+        outer.addWidget(self.convert_link)
 
         self.recent_container = QWidget(self)
         recent_layout = QVBoxLayout(self.recent_container)
@@ -253,6 +260,9 @@ class WelcomeWidget(QWidget):
         self.title_label.setStyleSheet(f"font-size: 16px; color: {colors['TEXT_SECONDARY']};")
         self.header_label.setStyleSheet(f"font-weight: bold; color: {colors['TEXT_SECONDARY']};")
         self.clear_link.setText(f'<a href="#" style="color: {colors["ACCENT_COLOR"]};">{tr("Lijst wissen")}</a>')
+        self.convert_link.setText(
+            f'<a href="#" style="color: {colors["ACCENT_COLOR"]};">{tr("Afbeeldingen omzetten naar PDF...")}</a>'
+        )
         self.path_label.setStyleSheet(f"color: {colors['TEXT_SECONDARY']};")
         self.path_label.clear()
 
