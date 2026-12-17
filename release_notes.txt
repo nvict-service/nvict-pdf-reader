@@ -1,3 +1,10 @@
+Versie 3.3.2 - Nieuw pictogram
+
+Nieuw pictogram
+  Het programma en de snelkoppelingen tonen nu het nieuwe pictogram in de
+  NVict-huisstijl. Het pictogram van PDF-bestanden in de Verkenner blijft
+  zoals het was.
+
 Versie 3.3.1 - Nieuw pictogram
 
 Nieuw pictogram
