@@ -1,0 +1,32 @@
+Wat is er nieuw (NL) - plakken in Partner Center > Store-vermeldingen > Wat is er nieuw in deze versie
+------------------------------------------------------------------------
+Versie 3.3.3
+• PDF-bestanden tonen in de Verkenner weer het vertrouwde PDF-pictogram
+
+Versie 3.3.2
+• Nieuw pictogram voor het programma
+
+Versie 3.3.1
+• Nieuw pictogram voor het programma en voor PDF-bestanden
+
+Versie 3.3
+• Afbeeldingen (JPG, PNG, BMP, GIF, TIFF, WEBP) omzetten naar PDF, in één bestand of per afbeelding
+• PDF-pagina's opslaan als JPG, PNG, TIFF, BMP of WEBP
+• Afbeeldingen op het venster slepen om ze meteen om te zetten
+
+
+What's new (EN) - for the English listing
+------------------------------------------------------------------------
+Version 3.3.3
+• PDF files show the familiar PDF icon in File Explorer again
+
+Version 3.3.2
+• New app icon
+
+Version 3.3.1
+• New icon for the program and for PDF files
+
+Version 3.3
+• Convert images (JPG, PNG, BMP, GIF, TIFF, WEBP) to PDF, in one file or one per image
+• Save PDF pages as JPG, PNG, TIFF, BMP or WEBP
+• Drag images onto the window to convert them straight away

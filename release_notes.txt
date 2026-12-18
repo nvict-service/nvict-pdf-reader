@@ -1,3 +1,10 @@
+Versie 3.3.3 - Pictogram van PDF-bestanden hersteld
+
+Pictogram van PDF-bestanden
+  In de versie uit de Microsoft Store kregen PDF-bestanden in de Verkenner
+  per ongeluk het nieuwe programmapictogram. Ze tonen nu weer het
+  vertrouwde PDF-pictogram.
+
 Versie 3.3.2 - Nieuw pictogram
 
 Nieuw pictogram
