@@ -29,7 +29,18 @@ DARK = {
     "SELECTION_COLOR": "#FFD700", "HOVER_COLOR": "#292929",
 }
 
+# Donker thema met echt zwart voor OLED-schermen (instelling "Echt zwart").
+BLACK = {
+    **DARK,
+    "BG_PRIMARY": "#000000", "BG_SECONDARY": "#121212",
+    "HOVER_COLOR": "#1f1f1f",
+}
+
 FONT_FAMILY = "Segoe UI Variable"
+
+
+def is_dark(colors: dict) -> bool:
+    return colors is not LIGHT
 
 
 def _system_is_dark():
@@ -44,12 +55,15 @@ def _system_is_dark():
 
 
 def resolve_theme(mode: str) -> dict:
-    """Zet een thema-modus ("Licht"/"Donker"/"Systeemstandaard") om naar een kleurendict."""
+    """Zet een thema-modus ("Licht"/"Donker"/"Systeemstandaard") om naar een kleurendict.
+    Donker wordt echt zwart (BLACK) als de instelling "Echt zwart" aan staat."""
+    from . import settings
     if mode == "Licht":
         return LIGHT
-    if mode == "Donker":
-        return DARK
-    return DARK if _system_is_dark() else LIGHT
+    dark = mode == "Donker" or _system_is_dark()
+    if not dark:
+        return LIGHT
+    return BLACK if settings.get_true_black() else DARK
 
 
 def build_palette(colors: dict) -> QPalette:
@@ -71,7 +85,7 @@ def build_palette(colors: dict) -> QPalette:
 
 def build_stylesheet(colors: dict) -> str:
     """Bouw een QSS-stylesheet voor widgets waar QPalette te grof is."""
-    dark = colors is DARK
+    dark = is_dark(colors)
     # Zelfde chevron-icoontjes als Vorige/Volgende pagina (testfeedback:
     # de standaard Fusion-pijltjes op de scrollbar zagen er niet uit) - in
     # donker thema geïnverteerd via get_scrollbar_arrow_path.
@@ -409,7 +423,7 @@ def apply_theme(app: QApplication, mode: str = "Systeemstandaard") -> dict:
     geeft zo een consistent uiterlijk in zowel licht als donker thema.
     """
     colors = resolve_theme(mode)
-    app.setStyle(_AppStyle(dark=colors is DARK))
+    app.setStyle(_AppStyle(dark=is_dark(colors)))
     _install_menu_filter(app)
     app.setPalette(build_palette(colors))
     app.setStyleSheet(build_stylesheet(colors))

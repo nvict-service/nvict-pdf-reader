@@ -1,0 +1,26 @@
+Wat is er nieuw (NL) - plakken in Partner Center > Store-vermeldingen > Wat is er nieuw in deze versie
+------------------------------------------------------------------------
+Versie 3.4
+• Bewaarde handtekeningen beveiligen met Windows Hello (pincode, vingerafdruk of gezicht)
+• Bewaarde handtekeningen altijd versleuteld opgeslagen
+• Nieuw thema Echt zwart (OLED) bij het donkere thema
+
+Versie 3.3.3
+• Vertrouwde pictogram voor PDF-bestanden hersteld
+
+Versie 3.3
+• Afbeeldingen omzetten naar PDF en PDF-pagina's opslaan als afbeelding
+
+
+What's new (EN) - for the English listing
+------------------------------------------------------------------------
+Version 3.4
+• Protect saved signatures with Windows Hello (PIN, fingerprint or face)
+• Saved signatures are always stored encrypted
+• New pure black (OLED) option for the dark theme
+
+Version 3.3.3
+• Restored the familiar icon for PDF files
+
+Version 3.3
+• Convert images to PDF and save PDF pages as images

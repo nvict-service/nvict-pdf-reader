@@ -1,3 +1,17 @@
+Versie 3.4 - Handtekening beveiligen en echt zwart thema
+
+Handtekening beveiligen met Windows Hello
+  Via Instellingen > Handtekening kunt u uw bewaarde handtekeningen
+  beveiligen. Ze worden dan pas getoond en geplaatst na uw pincode,
+  vingerafdruk of gezicht van Windows. Daarna blijven ze vijf minuten
+  ontgrendeld. Bewaarde handtekeningen worden voortaan altijd versleuteld
+  opgeslagen, zodat alleen uw eigen Windows-account ze kan lezen.
+
+Echt zwart thema
+  Bij het donkere thema kunt u in Instellingen kiezen voor Echt zwart
+  (OLED): een volledig zwarte achtergrond, rustig voor de ogen en
+  zuinig op OLED-schermen.
+
 Versie 3.3.3 - Pictogram van PDF-bestanden hersteld
 
 Pictogram van PDF-bestanden

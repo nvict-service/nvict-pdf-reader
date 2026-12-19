@@ -54,7 +54,23 @@ class SettingsDialog(QDialog):
             self.theme_group.addButton(rb)
             self.theme_buttons[rb] = label
             theme_layout.addWidget(rb)
+        self.true_black_check = QCheckBox(tr("Echt zwart (OLED) bij donker thema"), theme_box)
+        self.true_black_check.setToolTip(tr("Volledig zwarte achtergrond; spaart stroom op OLED-schermen."))
+        self.true_black_check.setChecked(settings.get_true_black())
+        theme_layout.addWidget(self.true_black_check)
+        self.theme_group.buttonToggled.connect(self._update_true_black_enabled)
+        self._update_true_black_enabled()
         layout.addWidget(theme_box)
+
+        signature_box = QGroupBox(tr("Handtekening"), self)
+        signature_layout = QVBoxLayout(signature_box)
+        self.protect_signatures_check = QCheckBox(tr("Bewaarde handtekeningen beveiligen met Windows Hello"), signature_box)
+        self.protect_signatures_check.setToolTip(
+            tr("Pincode, vingerafdruk of gezicht van Windows nodig voordat een bewaarde handtekening getoond of geplaatst wordt.")
+        )
+        self.protect_signatures_check.setChecked(settings.get_protect_signatures())
+        signature_layout.addWidget(self.protect_signatures_check)
+        layout.addWidget(signature_box)
 
         language_box = QGroupBox(tr("Taal"), self)
         language_layout = QVBoxLayout(language_box)
@@ -128,6 +144,15 @@ class SettingsDialog(QDialog):
             if rb.isChecked():
                 return label
         return "Systeemstandaard"
+
+    def _update_true_black_enabled(self, *_args):
+        self.true_black_check.setEnabled(self.get_theme_mode() != "Licht")
+
+    def get_true_black(self) -> bool:
+        return self.true_black_check.isChecked()
+
+    def get_protect_signatures(self) -> bool:
+        return self.protect_signatures_check.isChecked()
 
     def get_show_thumbnails_default(self) -> bool:
         return self.show_thumbnails_check.isChecked()

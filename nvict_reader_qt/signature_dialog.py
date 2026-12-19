@@ -102,11 +102,15 @@ class SignaturePadWidget(QWidget):
 
 
 class SignatureDialog(QDialog):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, show_saved=True):
+        """show_saved=False: bewaarde handtekeningen niet tonen (beveiligd en
+        niet ontgrendeld met Windows Hello); tekenen of een afbeelding kan wel."""
         super().__init__(parent)
         self.setWindowTitle(tr("Handtekening plaatsen"))
         self.setMinimumWidth(460)
         self._uploaded_image = None
+        self._show_saved = show_saved
+        self._saved_images = {}
 
         layout = QVBoxLayout(self)
 
@@ -156,6 +160,11 @@ class SignatureDialog(QDialog):
         upload_layout.addWidget(self.preview_label)
         self.tabs.addTab(upload_tab, tr("Afbeelding"))
 
+        if not show_saved and signature_store.has_saved():
+            locked_label = QLabel(tr("Bewaarde handtekeningen zijn beveiligd met Windows Hello."), self)
+            locked_label.setWordWrap(True)
+            layout.addWidget(locked_label)
+
         self.remember_check = QCheckBox(tr("Handtekening bewaren voor de volgende keer"), self)
         self.remember_check.setChecked(True)
         layout.addWidget(self.remember_check)
@@ -180,7 +189,10 @@ class SignatureDialog(QDialog):
     def _load_saved(self):
         """Tabblad "Opgeslagen" vooraan tonen zodra er iets bewaard is."""
         self.saved_list.clear()
-        for path, image in signature_store.list_saved():
+        self._saved_images = {}
+        saved = signature_store.list_saved() if self._show_saved else []
+        for path, image in saved:
+            self._saved_images[path] = image
             preview = QPixmap(180, 70)
             preview.fill(QColor("white"))
             painter = QPainter(preview)
@@ -252,8 +264,7 @@ class SignatureDialog(QDialog):
             item = self.saved_list.currentItem()
             if item is None:
                 return None
-            image = QImage(item.data(Qt.ItemDataRole.UserRole))
-            return None if image.isNull() else image
+            return self._saved_images.get(item.data(Qt.ItemDataRole.UserRole))
         if current is self.pad.parentWidget():
             return self.pad.to_image() if self.pad.has_content() else None
         return self._uploaded_image

@@ -36,6 +36,24 @@ def save_theme_mode(mode: str):
     get_settings().setValue("theme", mode)
 
 
+def get_true_black() -> bool:
+    """Donker thema met echt zwarte achtergrond (OLED)."""
+    return get_settings().value("true_black", False, type=bool)
+
+
+def save_true_black(value: bool):
+    get_settings().setValue("true_black", value)
+
+
+def get_protect_signatures() -> bool:
+    """Bewaarde handtekeningen alleen tonen/gebruiken na Windows Hello."""
+    return get_settings().value("protect_signatures", False, type=bool)
+
+
+def save_protect_signatures(value: bool):
+    get_settings().setValue("protect_signatures", value)
+
+
 def get_language() -> str:
     """"system" (volgt Windows), "nl" of "en" - zie i18n.py."""
     return get_settings().value("language", "system", type=str)

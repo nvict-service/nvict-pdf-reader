@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QToolButton,
 )
 
-from . import convert, document_tools, email_sender, i18n, page_pixmap, plain_text, print_backend, save_pdf, settings, theme, update_checker
+from . import convert, document_tools, email_sender, i18n, page_pixmap, plain_text, print_backend, save_pdf, settings, theme, update_checker, windows_hello
 from .about_dialog import AboutDialog
 from .bug_report_dialog import BugReportDialog
 from .convert_dialog import ConvertDialog
@@ -1017,6 +1017,7 @@ class MainWindow(QMainWindow):
             return
         mode = dialog.get_theme_mode()
         settings.save_theme_mode(mode)
+        settings.save_true_black(dialog.get_true_black())
         theme.apply_theme(QApplication.instance(), mode)
         self._refresh_icons()
         self.welcome_widget.refresh()
@@ -1024,6 +1025,8 @@ class MainWindow(QMainWindow):
         show_thumbnails = dialog.get_show_thumbnails_default()
         settings.save_show_thumbnails_default(show_thumbnails)
         self.action_toggle_thumbnails.setChecked(show_thumbnails)
+
+        self._apply_protect_signatures(dialog.get_protect_signatures())
 
         language_changed = dialog.language_changed()
         settings.save_language(dialog.get_language())
@@ -1034,6 +1037,29 @@ class MainWindow(QMainWindow):
             else:
                 title, text = "Taal", "De nieuwe taal wordt gebruikt zodra u NVict Reader opnieuw start."
             QMessageBox.information(self, title, text)
+
+    def _apply_protect_signatures(self, wanted: bool):
+        """Handtekeningbeveiliging aan/uit; beide vragen eerst om Windows Hello."""
+        if wanted == settings.get_protect_signatures():
+            return
+        if not windows_hello.available():
+            if wanted:
+                QMessageBox.information(
+                    self, tr("Windows Hello"),
+                    tr("Stel eerst Windows Hello in (pincode, vingerafdruk of gezicht) via "
+                       "Windows-instellingen > Accounts > Aanmeldingsopties."),
+                )
+            else:
+                settings.save_protect_signatures(False)  # zonder Windows Hello niets te bevestigen
+            return
+        message = (tr("Bevestig om de beveiliging van uw handtekeningen aan te zetten") if wanted
+                   else tr("Bevestig om de beveiliging van uw handtekeningen uit te zetten"))
+        if windows_hello.verify(message):
+            settings.save_protect_signatures(wanted)
+            if wanted:
+                windows_hello.mark_unlocked()
+        else:
+            QMessageBox.information(self, tr("Windows Hello"), tr("Niet bevestigd; de beveiliging is niet gewijzigd."))
 
     # ── Bewerken-menu: exporteren, samenvoegen, roteren ──────────────
 

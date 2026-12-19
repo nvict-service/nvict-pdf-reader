@@ -574,4 +574,19 @@ EN = {
     "Dit bestand is al een PDF.": "This file is already a PDF.",
     "Dit bestand heeft al het gekozen formaat.": "This file already has the chosen format.",
     "Afbeeldingen omzetten naar PDF en andersom": "Convert images to PDF and back",
+    # ── Echt zwart en handtekeningbeveiliging (3.4) ──
+    "Echt zwart (OLED) bij donker thema": "Pure black (OLED) in dark theme",
+    "Volledig zwarte achtergrond; spaart stroom op OLED-schermen.": "Fully black background; saves power on OLED screens.",
+    "Handtekening": "Signature",
+    "Bewaarde handtekeningen beveiligen met Windows Hello": "Protect saved signatures with Windows Hello",
+    "Pincode, vingerafdruk of gezicht van Windows nodig voordat een bewaarde handtekening getoond of geplaatst wordt.":
+        "Windows PIN, fingerprint or face needed before a saved signature is shown or placed.",
+    "Bewaarde handtekeningen zijn beveiligd met Windows Hello.": "Saved signatures are protected with Windows Hello.",
+    "Bevestig dat u het bent om uw bewaarde handtekening te gebruiken": "Confirm it's you to use your saved signature",
+    "Bevestig om de beveiliging van uw handtekeningen aan te zetten": "Confirm to turn on signature protection",
+    "Bevestig om de beveiliging van uw handtekeningen uit te zetten": "Confirm to turn off signature protection",
+    "Windows Hello": "Windows Hello",
+    "Stel eerst Windows Hello in (pincode, vingerafdruk of gezicht) via Windows-instellingen > Accounts > Aanmeldingsopties.":
+        "Set up Windows Hello first (PIN, fingerprint or face) in Windows Settings > Accounts > Sign-in options.",
+    "Niet bevestigd; de beveiliging is niet gewijzigd.": "Not confirmed; the protection was not changed.",
 }

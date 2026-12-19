@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
 )
 
-from . import document_tools, form_overlay, page_pixmap, plain_text, rendering, save_pdf, security, signature_store
+from . import document_tools, form_overlay, page_pixmap, plain_text, rendering, save_pdf, security, signature_store, windows_hello
 from .annotations import HIGHLIGHT_COLOR, HighlightAnnotation, SignatureAnnotation, TextAnnotation
 from .document import NoPages, PasswordRequired, get_fitz
 from .signature_dialog import SignatureDialog
@@ -1552,7 +1552,11 @@ class PdfGraphicsView(QGraphicsView):
         if entry is None:
             return
 
-        dialog = SignatureDialog(self)
+        # Bewaarde handtekeningen alleen na Windows Hello als de beveiliging aan staat
+        show_saved = (not signature_store.has_saved()) or windows_hello.unlock_signatures(
+            tr("Bevestig dat u het bent om uw bewaarde handtekening te gebruiken")
+        )
+        dialog = SignatureDialog(self, show_saved=show_saved)
         if not dialog.exec():
             return
         image = dialog.get_image()
