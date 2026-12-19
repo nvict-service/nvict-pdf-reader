@@ -13,10 +13,10 @@
 ; herkenning ongewijzigd blijven werken.
 ;
 ; Wordt aangeroepen door _nvict_build/release.py met /DVERSION=... en /Ssigntool=...
-; Handmatig compileren kan ook: ISCC NVict_Reader_Qt.iss /DVERSION=3.3.3
+; Handmatig compileren kan ook: ISCC NVict_Reader_Qt.iss /DVERSION=3.4
 
 #ifndef VERSION
-  #define VERSION "3.3.3"
+  #define VERSION "3.4"
 #endif
 
 #define MyAppName "NVict Reader"

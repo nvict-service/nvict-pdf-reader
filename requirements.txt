@@ -1,2 +1,6 @@
 PySide6>=6.7
 PyMuPDF>=1.28
+# Windows Hello voor de handtekeningbeveiliging (alleen Windows)
+winrt-runtime>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32"
+winrt-Windows.Security.Credentials.UI>=2.0; sys_platform == "win32"

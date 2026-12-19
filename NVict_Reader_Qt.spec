@@ -30,6 +30,15 @@ datas = [d for d in datas if _not_layout(d)]
 binaries = [b for b in binaries if _not_layout(b)]
 hiddenimports = [h for h in hiddenimports if not h.startswith('pymupdf.layout')]
 
+# Windows Hello (handtekeningbeveiliging, 3.4): WinRT-projecties van pywinrt
+for _pkg in ('winrt',):
+    try:
+        _ret = collect_all(_pkg)
+        datas += _ret[0]; binaries += _ret[1]; hiddenimports += _ret[2]
+    except Exception:
+        pass
+hiddenimports += ['winrt.windows.security.credentials.ui', 'winrt.windows.foundation', 'winrt.system']
+
 # Nederlandse vertaling van Qt's eigen standaardknoppen (Ja/Nee/Annuleren/...),
 # zie app.py::_install_dutch_translator (fase 9).
 import PySide6
